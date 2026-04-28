@@ -58,3 +58,9 @@ Python 3
 JSON
 Semgrep
 Git / GitHub
+
+
+
+## Uso colaborativo
+
+Este proyecto puede ser usado como base para practicar control de versiones con Git y GitHub, trabajando con ramas, commits y Pull Requests.
