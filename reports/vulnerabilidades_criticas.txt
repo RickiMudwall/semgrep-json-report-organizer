@@ -1,0 +1,94 @@
+=== REPORTE DE VULNERABILIDADES CRÍTICAS (SAST) ===
+Total de hallazgos analizados: 18
+--------------------------------------------------
+
+Hallazgo #1
+CWE: CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')
+Archivo: data/static/codefixes/dbSchemaChallenge_1.ts (Línea 5)
+Descripción: Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements.
+------------------------------
+Hallazgo #2
+CWE: CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')
+Archivo: data/static/codefixes/dbSchemaChallenge_3.ts (Línea 11)
+Descripción: Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements.
+------------------------------
+Hallazgo #3
+CWE: CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')
+Archivo: data/static/codefixes/unionSqlInjectionChallenge_1.ts (Línea 6)
+Descripción: Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements.
+------------------------------
+Hallazgo #4
+CWE: CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')
+Archivo: data/static/codefixes/unionSqlInjectionChallenge_3.ts (Línea 10)
+Descripción: Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements.
+------------------------------
+Hallazgo #5
+CWE: CWE-798: Use of Hard-coded Credentials
+Archivo: lib/insecurity.ts (Línea 56)
+Descripción: A hard-coded credential was detected. It is not recommended to store credentials in source-code, as this risks secrets being leaked and used by either an internal or external malicious adversary. It is recommended to use environment variables to securely provide credentials or retrieve credentials from a secure vault or HSM (Hardware Security Module).
+------------------------------
+Hallazgo #6
+CWE: CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')
+Archivo: routes/chatbot.ts (Línea 205)
+Descripción: User data flows into the host portion of this manually-constructed HTML. This can introduce a Cross-Site-Scripting (XSS) vulnerability if this comes from user-provided input. Consider using a sanitization library such as DOMPurify to sanitize the HTML within.
+------------------------------
+Hallazgo #7
+CWE: CWE-73: External Control of File Name or Path
+Archivo: routes/fileServer.ts (Línea 33)
+Descripción: The application processes user-input, this is passed to res.sendFile which can allow an attacker to arbitrarily read files on the system through path traversal. It is recommended to perform input validation in addition to canonicalizing the path. This allows you to validate the path against the intended directory it should be accessing.
+------------------------------
+Hallazgo #8
+CWE: CWE-73: External Control of File Name or Path
+Archivo: routes/keyServer.ts (Línea 14)
+Descripción: The application processes user-input, this is passed to res.sendFile which can allow an attacker to arbitrarily read files on the system through path traversal. It is recommended to perform input validation in addition to canonicalizing the path. This allows you to validate the path against the intended directory it should be accessing.
+------------------------------
+Hallazgo #9
+CWE: CWE-73: External Control of File Name or Path
+Archivo: routes/logfileServer.ts (Línea 14)
+Descripción: The application processes user-input, this is passed to res.sendFile which can allow an attacker to arbitrarily read files on the system through path traversal. It is recommended to perform input validation in addition to canonicalizing the path. This allows you to validate the path against the intended directory it should be accessing.
+------------------------------
+Hallazgo #10
+CWE: CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')
+Archivo: routes/login.ts (Línea 34)
+Descripción: Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements.
+------------------------------
+Hallazgo #11
+CWE: CWE-73: External Control of File Name or Path
+Archivo: routes/quarantineServer.ts (Línea 14)
+Descripción: The application processes user-input, this is passed to res.sendFile which can allow an attacker to arbitrarily read files on the system through path traversal. It is recommended to perform input validation in addition to canonicalizing the path. This allows you to validate the path against the intended directory it should be accessing.
+------------------------------
+Hallazgo #12
+CWE: CWE-601: URL Redirection to Untrusted Site ('Open Redirect')
+Archivo: routes/redirect.ts (Línea 19)
+Descripción: The application redirects to a URL specified by user-supplied input `query` that is not validated. This could redirect users to malicious locations. Consider using an allow-list approach to validate URLs, or warn users they are being redirected to a third-party website.
+------------------------------
+Hallazgo #13
+CWE: CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')
+Archivo: routes/search.ts (Línea 23)
+Descripción: Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements.
+------------------------------
+Hallazgo #14
+CWE: CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')
+Archivo: routes/userProfile.ts (Línea 62)
+Descripción: Found data from an Express or Next web request flowing to `eval`. If this data is user-controllable this can lead to execution of arbitrary system commands in the context of your application process. Avoid `eval` whenever possible.
+------------------------------
+Hallazgo #15
+CWE: CWE-548: Exposure of Information Through Directory Listing
+Archivo: server.ts (Línea 269)
+Descripción: Directory listing/indexing is enabled, which may lead to disclosure of sensitive directories and files. It is recommended to disable directory listing unless it is a public resource. If you need directory listing, ensure that sensitive files are inaccessible when querying the resource.
+------------------------------
+Hallazgo #16
+CWE: CWE-548: Exposure of Information Through Directory Listing
+Archivo: server.ts (Línea 273)
+Descripción: Directory listing/indexing is enabled, which may lead to disclosure of sensitive directories and files. It is recommended to disable directory listing unless it is a public resource. If you need directory listing, ensure that sensitive files are inaccessible when querying the resource.
+------------------------------
+Hallazgo #17
+CWE: CWE-548: Exposure of Information Through Directory Listing
+Archivo: server.ts (Línea 277)
+Descripción: Directory listing/indexing is enabled, which may lead to disclosure of sensitive directories and files. It is recommended to disable directory listing unless it is a public resource. If you need directory listing, ensure that sensitive files are inaccessible when querying the resource.
+------------------------------
+Hallazgo #18
+CWE: CWE-548: Exposure of Information Through Directory Listing
+Archivo: server.ts (Línea 281)
+Descripción: Directory listing/indexing is enabled, which may lead to disclosure of sensitive directories and files. It is recommended to disable directory listing unless it is a public resource. If you need directory listing, ensure that sensitive files are inaccessible when querying the resource.
+------------------------------

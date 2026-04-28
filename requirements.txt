@@ -1,0 +1,4 @@
+# Este proyecto no requiere dependencias externas.
+# Utiliza únicamente librerías estándar de Python:
+# - json
+# - pathlib
